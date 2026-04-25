@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import Link from 'next/link';
 import { 
   Flower2, 
@@ -53,7 +53,7 @@ const services = [
   },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -61,9 +61,17 @@ const containerVariants = {
   }
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { y: 30, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: "easeOut" } }
+  visible: { 
+    y: 0, 
+    opacity: 1, 
+    transition: { duration: 0.6, ease: "easeOut" } 
+  },
+  hover: { 
+    y: -10, 
+    transition: { duration: 0.3 } 
+  }
 };
 
 export default function ServicesPage() {
@@ -133,7 +141,7 @@ export default function ServicesPage() {
             <motion.div 
               key={index}
               variants={itemVariants}
-              whileHover={{ y: -10 }}
+              whileHover="hover"
               className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col"
             >
               <div className="relative h-64 overflow-hidden">
@@ -171,7 +179,7 @@ export default function ServicesPage() {
         </motion.div>
       </section>
 
-      {/* ✅ ENHANCED FOOTER CTA */}
+      {/* ENHANCED FOOTER CTA */}
       <section className="py-24 bg-[#1a1a1a] text-center relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none opacity-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#D4AF37] via-transparent to-transparent opacity-20" />
